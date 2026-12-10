@@ -1,3 +1,5 @@
+'use client';
+
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTheme } from '@/lib/ThemeProvider';
@@ -34,8 +36,8 @@ export default function SettingsPage() {
           <h2 id="account-title" className="mb-1 text-lg font-semibold" style={{ color: 'var(--color-text)' }}>Account & sync</h2>
           <p className="mb-4 text-xs" style={{ color: 'var(--color-text-secondary)' }}>Your study data is private to your account and syncs between signed-in devices.</p>
           {user ? <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>{user.email}</p><p className="mt-1 text-xs" style={{ color: 'var(--color-primary)' }}>{status === 'ready' ? 'Cloud sync is on' : 'Connecting…'}</p></div><button type="button" onClick={() => void handleSignOut()} disabled={signingOut} className="btn btn-ghost rounded-lg border px-4 py-2 text-sm disabled:opacity-60">{signingOut ? 'Signing out…' : 'Sign out'}</button></div>
-            : configured ? <div><p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>You are signed out.</p><Link href="/login" className="btn btn-primary mt-3 inline-flex rounded-lg px-4 py-2 text-sm">Sign in or create account</Link></div>
-              : <div><p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Connect a Supabase project to enable accounts and cross-device sync. Until then, your data stays in this browser.</p><Link href="/login" className="btn btn-ghost mt-3 inline-flex rounded-lg border px-4 py-2 text-sm">Sign-in setup</Link></div>}
+            : configured ? <div><p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>You are signed out.</p><Link href="/login?account=1" className="btn btn-primary mt-3 inline-flex rounded-lg px-4 py-2 text-sm">Sign in or create account</Link></div>
+              : <div><p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>Connect a Supabase project to enable accounts and cross-device sync. Until then, your data stays in this browser.</p><Link href="/login?account=1" className="btn btn-ghost mt-3 inline-flex rounded-lg border px-4 py-2 text-sm">Sign-in setup</Link></div>}
           {syncError && <p role="status" className="mt-3 text-xs text-red-700 dark:text-red-300">Some changes could not sync yet: {syncError}</p>}
         </section>
 

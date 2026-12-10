@@ -51,7 +51,7 @@ NotesNest is a study companion for planning coursework, organizing study materia
 
 ### Sign-in and cloud sync (`/login`)
 
-- Create an account or sign in with email and password. Email confirmation may be required by the Supabase project settings.
+- On a new browser, the sign-in screen appears first. Create an account or sign in with email and password; email confirmation may be required by the Supabase project settings. Choose **Continue without an account** to use browser-only storage until Supabase is configured. You can sign in later from Settings.
 - Request a password reset by email.
 - On first sign-in, NotesNest imports and merges the study data already in that browser into the account. Study records then sync between devices when signed into the same account.
 - PDF and image blobs sync through a private Supabase Storage bucket. Other study data, folders, history, and preferences sync through Supabase Postgres and Realtime.
@@ -102,7 +102,20 @@ Open [http://localhost:3000](http://localhost:3000).
 4. Copy `.env.example` to `.env.local`, then enter your Supabase project URL and **publishable** key in `.env.local`. Keep that local file out of Git. Do not use a Supabase service-role/secret key in the browser or in a `NEXT_PUBLIC_` variable.
 5. Add `GEMINI_API_KEY` to `.env.local` if you want to use AI generation. It remains a server-only secret. Restart the development server after changing environment settings.
 
-For a deployed app, set the same redirect paths on your deployed domain in Supabase Authentication settings and add the project configuration to that host's environment settings. Never send credential values in chat or commit `.env.local`.
+## Deploy to Vercel
+
+NotesNest is a Next.js app and can be deployed from the private GitHub repository with Vercel's Next.js support. See [Vercel's Next.js guide](https://vercel.com/docs/frameworks/nextjs).
+
+1. Import `lorenaedwin08-hub/NotesNest` from GitHub in the Vercel dashboard. Keep the detected Next.js framework and default build settings.
+2. Before deploying, add these environment variables to the Vercel project for **Production** (and **Preview** if you use preview deployments):
+   - `NEXT_PUBLIC_SUPABASE_URL` — the Supabase project URL.
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — the Supabase publishable key. Do not use a service-role or secret key here.
+   - `GEMINI_API_KEY` — server-only Gemini key; required for Study Assistant generation. Do not prefix it with `NEXT_PUBLIC_`.
+3. Deploy the project. Vercel detects Next.js and builds it from the selected Git branch.
+4. In Supabase **Authentication → URL Configuration**, set the Site URL to the Vercel production URL. Add `https://<your-vercel-domain>/auth/callback` and `https://<your-vercel-domain>/auth/reset-password` to Redirect URLs. Keep the localhost URLs for local development.
+5. Redeploy after changing Vercel environment variables so the deployment receives the new values. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
+
+Keep `.env.local` local and ignored by Git. Enter production values directly in Vercel Project Settings; never commit or share secret values.
 
 ## Other commands
 

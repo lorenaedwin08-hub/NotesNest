@@ -1,7 +1,6 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
@@ -18,6 +17,13 @@ export default function LoginPage() {
   }, []);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const continueLocally = () => {
+    document.cookie = 'notesnest-local-mode=1; Path=/; SameSite=Lax';
+    const nextPath = new URLSearchParams(window.location.search).get('next');
+    router.replace(nextPath?.startsWith('/') && !nextPath.startsWith('//') ? nextPath : '/');
+    router.refresh();
+  };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -89,7 +95,7 @@ export default function LoginPage() {
         <div className="mt-5 flex flex-wrap justify-center gap-x-3 gap-y-2 text-sm">
           {mode === 'signin' && <><button type="button" onClick={() => { setMode('signup'); setError(''); setMessage(''); }} className="underline">Create account</button><button type="button" onClick={() => { setMode('reset'); setError(''); setMessage(''); }} className="underline">Forgot password?</button></>}
           {mode !== 'signin' && <button type="button" onClick={() => { setMode('signin'); setError(''); setMessage(''); }} className="underline">Back to sign in</button>}
-          {!isSupabaseConfigured() && <Link href="/" className="underline">Back to NotesNest</Link>}
+          <button type="button" onClick={continueLocally} className="underline">Continue without an account</button>
         </div>
       </section>
     </main>

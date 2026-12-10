@@ -306,6 +306,7 @@ export function AccountSyncProvider({ children }: { children: React.ReactNode })
   const value = useMemo<AccountSyncContextValue>(() => ({
     configured, status, user, syncError,
     signOut: async () => {
+      document.cookie = 'notesnest-local-mode=; Max-Age=0; Path=/; SameSite=Lax';
       if (configured) await createClient().auth.signOut();
     },
     retry: () => setRetryToken((token) => token + 1),
