@@ -11,10 +11,22 @@ NotesNest is a study companion for organizing coursework and preparing for exams
 - Export assistant responses as PDF or Word documents.
 - Use light or dark theme and choose a preferred time format.
 
+## Tech stack
+
+- **Framework:** Next.js 15 using the App Router and server route handlers.
+- **UI:** React 19 with TypeScript 5.8.
+- **Styling:** Tailwind CSS 4 with project-specific CSS.
+- **AI:** Google Gemini Developer API, called from a Next.js server route. The default model is `gemini-3.1-flash-lite`; the app is configured for Gemini's free tier and has no paid fallback.
+- **Diagrams:** Mermaid, rendered as SVG in the assistant and saved-file views.
+- **Study material parsing:** PDF.js (`pdfjs-dist`) for PDF text extraction; browser file APIs for image uploads.
+- **Exports:** jsPDF for PDF files and `docx` for Word documents.
+- **Local persistence:** `localStorage` for study data and preferences; IndexedDB for uploaded PDF and image blobs.
+- **Package manager / scripts:** npm (`dev`, `build`, `start`, and `lint`).
+
 ## Requirements
 
 - Node.js and npm.
-- A Gemini API key for AI generation. NotesNest uses the Gemini free tier; configure your own quota and usage limits in Google AI Studio. No paid fallback is configured.
+- A Gemini API key for AI generation. NotesNest uses the Gemini free tier; configure your own quota and usage limits in Google AI Studio.
 
 ## Run locally
 
