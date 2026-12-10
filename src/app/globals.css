@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/* ===== NotesNest Design System ===== */
+
+:root {
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-text: #2D2D2D;
+  --color-text-secondary: #6B6B6B;
+  --color-primary: #2D6A6A;
+  --color-primary-hover: #245858;
+  --color-accent: #D4A574;
+  --color-border: #E5E2DD;
+  --color-success: #4A7C59;
+  --color-warning: #C4873B;
+  --color-error: #B85450;
+  --color-sidebar-bg: #F0EDEA;
+  --color-nav-active-bg: rgba(45, 106, 106, 0.1);
+}
+
+.dark {
+  --color-background: #1A1A2E;
+  --color-surface: #252542;
+  --color-text: #E8E6E3;
+  --color-text-secondary: #9B9B9B;
+  --color-primary: #4ECDC4;
+  --color-primary-hover: #3DBDB4;
+  --color-accent: #D4A574;
+  --color-border: #3A3A5C;
+  --color-success: #6BCB77;
+  --color-warning: #D4A574;
+  --color-error: #E07070;
+  --color-sidebar-bg: #1E1E36;
+  --color-nav-active-bg: rgba(78, 205, 196, 0.12);
+}
+
+/* ===== Tailwind v4 Theme ===== */
+@theme {
+  --color-bg: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-txt: var(--color-text);
+  --color-txt-secondary: var(--color-text-secondary);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-accent: var(--color-accent);
+  --color-brd: var(--color-border);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-sidebar-bg: var(--color-sidebar-bg);
+  --color-nav-active-bg: var(--color-nav-active-bg);
+}
+
+/* ===== Base Styles ===== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+
+.markdown-result p + p,
+.markdown-result p + ul,
+.markdown-result p + ol,
+.markdown-result ul + p,
+.markdown-result ol + p,
+.markdown-result ul + ol,
+.markdown-result ol + ul {
+  margin-top: 1rem;
+}
+
+.markdown-result ul,
+.markdown-result ol {
+  padding-left: 1.5rem;
+}
+
+.markdown-result li + li {
+  margin-top: 0.85rem;
+}
+
+.markdown-result li > p {
+  margin-top: 0.35rem;
+}
+
+.markdown-result h1,
+.markdown-result h2,
+.markdown-result h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-result .mermaid-output {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.markdown-result .mermaid-output svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== Focus Styles ===== */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== Utility Components ===== */
+
+/* Card */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dark .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 44px;
+  line-height: 1.4;
+  text-decoration: none;
+  user-select: none;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-nav-active-bg);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-nav-active-bg);
+  color: var(--color-text);
+}
+
+/* Input */
+.input {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-height: 44px;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(45, 106, 106, 0.15);
+}
+
+.dark .input:focus {
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.15);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background-color: var(--color-nav-active-bg);
+  color: var(--color-primary);
+}
+
+.badge-success {
+  background-color: rgba(74, 124, 89, 0.12);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: rgba(196, 135, 59, 0.12);
+  color: var(--color-warning);
+}
+
+.badge-error {
+  background-color: rgba(184, 84, 80, 0.12);
+  color: var(--color-error);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-secondary);
+}
