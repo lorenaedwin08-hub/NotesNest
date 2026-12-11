@@ -45,7 +45,7 @@ export default function AppShell({ children }: AppShellProps) {
     <div className="flex min-h-screen" style={{ backgroundColor: 'var(--color-background)' }}>
       <Sidebar />
       <main className="min-w-0 flex-1 pb-20 md:pb-0" style={{ backgroundColor: 'var(--color-background)' }}>
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">{children}</div>
+        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-10">{children}</div>
       </main>
       <BottomNav />
     </div>
