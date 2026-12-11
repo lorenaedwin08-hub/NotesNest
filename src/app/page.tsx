@@ -1,8 +1,36 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useTheme } from '@/lib/ThemeProvider';
 import { useExams } from '@/hooks/useExams';
+
+function BookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z" />
+    </svg>
+  );
+}
+
+function TimerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="13" r="8.5" />
+      <path d="M12 9v4l2.5 1.5M9 2h6M12 2v2.5" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const { theme, toggleTheme } = useTheme();
@@ -33,158 +61,141 @@ export default function HomePage() {
       }
     : null;
 
+  const quickLinks = [
+    {
+      href: '/assistant',
+      title: 'Study Assistant',
+      description: 'Turn your notes into summaries, flashcards, and exam answers.',
+      icon: <BookIcon />,
+      label: 'OPEN ASSISTANT',
+    },
+    {
+      href: '/timer',
+      title: 'Study Timer',
+      description: 'Track focused sessions and review your study history.',
+      icon: <TimerIcon />,
+      label: 'START A SESSION',
+    },
+    {
+      href: '/calendar',
+      title: 'Calendar',
+      description: 'Keep tasks and exam dates in one place.',
+      icon: <CalendarIcon />,
+      label: 'VIEW CALENDAR',
+    },
+  ];
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-      {/* Hero icon */}
-      <div
-        className="w-20 h-20 rounded-2xl flex items-center justify-center mb-6"
-        style={{ backgroundColor: 'var(--color-primary)' }}
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+    <div className="dashboard">
+      <header className="dashboard-header">
+        <div>
+          <p className="eyebrow">NOTESNEST / OVERVIEW</p>
+          <h1 className="dashboard-title">Your study space</h1>
+          <p className="dashboard-subtitle">A clear view of what is coming up and where to begin.</p>
+          {mounted && (
+            <p className="dashboard-date">
+              {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="theme-switch"
+          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
         >
-          <path d="M12 3L2 12h3v8h14v-8h3L12 3z" />
-          <path d="M9 16c0-1.7 1.3-3 3-3s3 1.3 3 3" />
-        </svg>
-      </div>
+          {theme === 'light' ? (
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+            </svg>
+          )}
+          <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
+        </button>
+      </header>
 
-      <h1 className="text-3xl sm:text-4xl font-bold mb-3" style={{ color: 'var(--color-text)' }}>
-        Welcome to NotesNest
-      </h1>
+      <div className="dashboard-grid">
+        <section className="exam-panel" aria-label="Next exam countdown">
+          <div className="panel-topline">
+            <span className="panel-kicker">UP NEXT</span>
+            {selectedExam && <span className="panel-live"><span aria-hidden="true" /> COUNTDOWN</span>}
+          </div>
 
-      <p
-        className="text-lg max-w-md mb-8"
-        style={{ color: 'var(--color-text-secondary)' }}
-      >
-        Your calm, organized study companion. Navigate using the sidebar or bottom menu to get
-        started.
-      </p>
-
-      {mounted && (
-        <section
-          aria-label="Next exam countdown"
-          className="card mb-8 w-full max-w-xl rounded-2xl p-5 sm:p-6"
-          style={{
-            backgroundColor: 'var(--color-surface)',
-            border: '1px solid var(--color-border)',
-          }}
-        >
-          {selectedExam && countdown ? (
+          {mounted && selectedExam && countdown ? (
             <>
-              <p className="text-sm font-medium" style={{ color: 'var(--color-text-secondary)' }}>
-                Your next exam
-              </p>
-              <h2 className="mt-1 text-xl font-semibold" style={{ color: 'var(--color-text)' }}>
-                {selectedExam.subject}: {selectedExam.title}
-              </h2>
-              <p className="mt-1 text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-                {examDate?.toLocaleString(undefined, {
-                  weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
-                  hour: 'numeric', minute: '2-digit',
-                })}
-              </p>
+              <div className="exam-heading">
+                <div>
+                  <p className="exam-subject">{selectedExam.subject || 'Upcoming exam'}</p>
+                  <h2 className="exam-title">{selectedExam.title}</h2>
+                  <p className="exam-date">
+                    {examDate?.toLocaleString(undefined, {
+                      weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+                      hour: 'numeric', minute: '2-digit',
+                    })}
+                  </p>
+                </div>
+                <Link href="/calendar" className="text-link">Calendar <span aria-hidden="true">↗</span></Link>
+              </div>
+
               {secondsRemaining === 0 ? (
-                <p className="mt-5 text-lg font-semibold" style={{ color: 'var(--color-primary)' }}>
-                  Exam time has arrived
-                </p>
+                <p className="exam-arrived">The scheduled exam time has arrived.</p>
               ) : (
-                <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3" aria-live="off">
+                <div className="countdown-grid" aria-live="off">
                   {Object.entries(countdown).map(([unit, value]) => (
-                    <div key={unit} className="rounded-xl px-2 py-3" style={{ backgroundColor: 'var(--color-nav-active-bg)' }}>
-                      <div className="text-2xl font-bold tabular-nums sm:text-3xl" style={{ color: 'var(--color-primary)' }}>
-                        {String(value).padStart(2, '0')}
-                      </div>
-                      <div className="mt-1 text-xs capitalize" style={{ color: 'var(--color-text-secondary)' }}>
-                        {unit}
-                      </div>
+                    <div key={unit} className="countdown-cell">
+                      <span className="countdown-value">{String(value).padStart(2, '0')}</span>
+                      <span className="countdown-unit">{unit}</span>
                     </div>
                   ))}
                 </div>
               )}
             </>
-          ) : (
-            <div className="py-2">
-              <h2 className="text-lg font-semibold" style={{ color: 'var(--color-text)' }}>
-                No upcoming exam yet
-              </h2>
-              <p className="mt-1 text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-                Add an exam to see your countdown here.
-              </p>
-              <a href="/calendar" className="btn btn-primary mt-4 inline-flex">
-                Add an exam
-              </a>
+          ) : mounted ? (
+            <div className="exam-empty">
+              <div>
+                <h2>No exam scheduled</h2>
+                <p>Add an exam to see the countdown here.</p>
+              </div>
+              <Link href="/calendar" className="panel-action">Add an exam <span aria-hidden="true">→</span></Link>
             </div>
+          ) : (
+            <div className="countdown-skeleton" aria-hidden="true" />
           )}
         </section>
-      )}
 
-      {/* Quick action cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-xl">
-        <a href="/assistant" className="card flex flex-col items-center gap-2 py-5 hover:no-underline transition-transform hover:scale-[1.02]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            style={{ color: 'var(--color-primary)' }} aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-            <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z" />
-          </svg>
-          <span className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>Study Assistant</span>
-        </a>
-        <a href="/timer" className="card flex flex-col items-center gap-2 py-5 hover:no-underline transition-transform hover:scale-[1.02]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            style={{ color: 'var(--color-primary)' }} aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <polyline points="12 6 12 12 16 14" />
-          </svg>
-          <span className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>Study Timer</span>
-        </a>
-        <a href="/calendar" className="card flex flex-col items-center gap-2 py-5 hover:no-underline transition-transform hover:scale-[1.02]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            style={{ color: 'var(--color-primary)' }} aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
-          <span className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>Calendar</span>
-        </a>
+        <section className="tools-section" aria-labelledby="tools-title">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">GET STARTED</p>
+              <h2 id="tools-title">Study tools</h2>
+            </div>
+            <span className="section-index">01—03</span>
+          </div>
+
+          <div className="tool-list">
+            {quickLinks.map((item, index) => (
+              <Link href={item.href} key={item.href} className="tool-link">
+                <span className="tool-number">{String(index + 1).padStart(2, '0')}</span>
+                <span className="tool-icon">{item.icon}</span>
+                <span className="tool-copy">
+                  <span className="tool-title">{item.title}</span>
+                  <span className="tool-description">{item.description}</span>
+                </span>
+                <span className="tool-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
 
-      {/* Theme toggle for quick testing */}
-      <button
-        onClick={toggleTheme}
-        className="btn btn-ghost mt-8 text-sm"
-        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-      >
-        {theme === 'light' ? (
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        ) : (
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
-        )}
-        <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
-      </button>
+      <footer className="dashboard-footer">
+        <span>Make the next study session count.</span>
+        <span>NOTESNEST</span>
+      </footer>
     </div>
   );
 }
