@@ -146,7 +146,7 @@ export default function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={\`sidebar-nav-link \${collapsed ? 'justify-center px-2' : ''} \${active ? 'is-active' : ''}\`}
+              className={`sidebar-nav-link ${collapsed ? 'justify-center px-2' : ''} ${active ? 'is-active' : ''}`}
               title={collapsed ? item.label : undefined}
               aria-current={active ? 'page' : undefined}
             >
@@ -161,7 +161,7 @@ export default function Sidebar() {
       <div className="px-3 py-3 border-t" style={{ borderColor: 'var(--color-border)' }}>
         <button
           onClick={() => setCollapsed((c) => !c)}
-          className={\`sidebar-collapse \${collapsed ? 'justify-center px-2' : ''}\`}
+          className={`sidebar-collapse ${collapsed ? 'justify-center px-2' : ''}`}
         >
           {collapsed ? ExpandIcon : CollapseIcon}
           {!collapsed && <span>Collapse</span>}
