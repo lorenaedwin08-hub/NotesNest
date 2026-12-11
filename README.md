@@ -1,79 +1,111 @@
 # NotesNest
 
-NotesNest is a study companion for planning coursework, organizing study materials, and preparing for exams. It supports email accounts and cross-device sync through Supabase. Study data is private to the signed-in account.
+NotesNest is a student study assistant designed to help students organize study materials, plan their schedules, and prepare for exams. It combines AI-powered study tools, task management, file organization, and study-time tracking in one application.
 
-## App sections
+## Features
 
-### Home (`/`)
-- Shows a live countdown to the next upcoming exam.
-- Provides quick links to Study Assistant, Study Timer, and Calendar.
-- Includes a light/dark theme toggle.
+### 1. Dashboard
+- Displays a countdown to the next upcoming exam.
+- Provides quick access to the Study Assistant, Study Timer, and Calendar.
+- Includes a personalized greeting using the display name saved in Settings.
+- Supports light and dark themes.
+- Responsive layout for desktop and mobile devices.
 
-### Study Assistant (`/assistant`)
-- Paste study material or upload supported documents and images, including PDF, TXT, Markdown, and CSV files.
-- Generate AI-powered revision summaries, flashcards, and exam answers tailored to a topic and mark count.
-- For flashcards, choose the number of cards to generate (1–30). Gemini returns structured question-and-answer data for the interactive deck.
-- Study one flashcard at a time: reveal or hide its answer, move between cards, and mark each card **Known** or **Need practice**.
-- View progress counts for cards marked Known and Need practice.
-- Refine written responses to be simpler, shorter, or more detailed.
-- Save generated results and flashcard decks. Saved material is available from Files.
-- Export supported written responses as PDF or Word.
+### 2. AI Study Assistant
+- Accepts pasted study notes and supported file uploads, including PDF, images, TXT, Markdown, and CSV.
+- Generates AI-powered revision summaries.
+- Creates structured question-and-answer flashcards.
+- Generates exam answers based on the selected topic and mark allocation.
+- Supports optional diagrams and flowcharts in generated answers.
+- Allows users to refine written responses by making them simpler, shorter, or more detailed.
+- Maintains study history and allows generated results to be saved.
+- Exports study content as PDF or Word documents.
 
-### Calendar (`/calendar`)
-- Browse by month, jump to Today, and select a date.
-- Add tasks with an optional subject and due time; mark tasks complete or delete them.
-- Add exams with title, subject, date, time, and optional location.
-- See task and exam markers on calendar days. The next exam also appears as a countdown on Home.
+**Interactive Flashcards**
+- Choose between 1 and 30 flashcards per generation.
+- View one question at a time.
+- Reveal and hide answers.
+- Navigate using Previous and Next.
+- Mark cards as **Known** or **Need Practice**.
+- Track learning progress through card status counts.
+- Save flashcard decks for later review.
 
-### Files (`/files`)
-- Manage saved answers, flashcard decks, notes, and uploaded study files.
-- Create folders and notes; upload supported PDFs, TXT, Markdown, CSV, and image files.
-- Browse all files, unfiled items, or a folder. Search names and content, and filter by file type.
-- Select multiple items and move them into a folder or back to Unfiled. Rename, preview, move, or delete items.
-- Review saved flashcard questions, answers, and Known / Need practice status.
-- Preview written responses and open uploaded PDFs and images.
-- Deleting a folder keeps its contents and moves them to Unfiled.
+### 3. Calendar
+- Displays a monthly calendar with date navigation.
+- Add, complete, and delete study tasks.
+- Schedule exams with subject, date, time, and optional location.
+- View tasks and exams associated with selected dates.
+- Navigate directly to the current date.
 
-### Study Timer (`/timer`)
-- Track a stopwatch session labelled with subject and topic.
-- Start, pause, resume, reset, and save a session. Unsaved time requires confirmation before reset.
-- Use **Space** to start or pause/resume and **Esc** to reset while paused.
-- Review session duration, subject, topic, and date; see total study time and delete sessions.
+### 4. Files
+- Store notes, revision summaries, exam answers, flashcard decks, PDFs, and images.
+- Create and manage folders.
+- Upload supported study materials.
+- Search files by name and content.
+- Filter files by type.
+- Rename, preview, move, and delete files.
+- Move multiple items between folders.
+- Review saved flashcards and their learning status.
 
-### Settings (`/settings`)
-- View the signed-in account and sync status, or sign out.
-- Save a display name and switch between light and dark themes.
-- View app information.
+### 5. Study Timer
+- Track study sessions using a stopwatch.
+- Record a subject and topic for each session.
+- Start, pause, resume, reset, and save sessions.
+- View session history and total study time.
+- Use keyboard shortcuts:
+  - **Space:** Start or pause/resume.
+  - **Esc:** Reset while paused.
 
-### Sign-in and cloud sync (`/login`)
-- On a new browser, the sign-in screen appears first. Create an account or sign in with email and password; email confirmation may be required by the Supabase project settings. Choose **Continue without an account** to use browser-only storage until Supabase is configured. You can sign in later from Settings.
-- Request a password reset by email.
-- On first sign-in, NotesNest imports and merges the study data already in that browser into the account. Study records then sync between devices when signed into the same account.
-- PDF and image blobs sync through a private Supabase Storage bucket. Other study data, folders, history, and preferences sync through Supabase Postgres and Realtime.
-- Each account can access only its own database rows and files through Row Level Security (RLS). The app uses the Supabase publishable key with RLS; it does not use a service-role secret in the browser.
+### 6. Settings and Personalization
+- Set a preferred display name.
+- Use the saved name in the greeting across the application.
+- Switch between light and dark themes.
+- View account and cloud-sync status.
+- Sign in, sign out, and manage account access.
 
-The same app sections are available from the collapsible desktop sidebar and the mobile bottom navigation.
+### 7. Authentication and Cloud Synchronization
+- Email and password authentication through Supabase.
+- Password reset support.
+- Browser-only usage without an account.
+- Synchronization of study records between signed-in devices.
+- Import and merge existing browser data when signing in for the first time.
+- Account-specific access controls for stored data and uploaded files.
 
-## Tech stack
+## Technology Stack
 
-| Layer | Technology | Role in NotesNest |
-| --- | --- | --- |
-| App framework | Next.js 15 App Router | Page routing, layouts, server API route handlers, and authentication middleware. |
-| UI | React 19 | Interactive pages and reusable interface components. |
-| Language | TypeScript 5.8 | Typed application code and data models. |
-| Styling | Tailwind CSS 4, PostCSS, and custom CSS | Responsive layout, utility styling, and themes. |
-| Authentication | Supabase Auth and `@supabase/ssr` | Email/password accounts, password reset, and cookie-based Next.js sessions. |
-| Cloud database | Supabase Postgres, RLS, and Realtime | Stores each user's study data and sends account-specific changes to signed-in devices. |
-| Cloud files | Private Supabase Storage bucket with RLS | Syncs uploaded PDFs and images into a per-user storage path. |
-| AI | Google Gemini Developer API, free tier | Generates revision summaries, structured flashcards, and exam answers through a server-side API route. No paid Gemini fallback is configured. |
-| Diagram rendering | Mermaid 12 | Renders generated diagrams and flowcharts as SVG. |
-| PDF input | PDF.js (`pdfjs-dist`) | Extracts searchable text from uploaded PDF pages. |
-| PDF/Word output | jsPDF and `docx` | Creates downloadable study responses. |
-| Browser cache | `localStorage` and IndexedDB | Keeps a local cache of study data and file blobs for the current browser. |
-| Development tools | npm, ESLint, and TypeScript | Installs dependencies and runs the commands below. |
+| Category | Technologies |
+|---|---|
+| Frontend Framework | Next.js 15 |
+| UI Library | React 19 |
+| Programming Language | TypeScript |
+| Styling | Tailwind CSS 4, PostCSS, Custom CSS |
+| AI Integration | Google Gemini Developer API |
+| Authentication | Supabase Auth |
+| Database | Supabase PostgreSQL |
+| Cloud Synchronization | Supabase Realtime |
+| File Storage | Supabase Storage |
+| Database Security | Row Level Security (RLS) |
+| Diagram Rendering | Mermaid.js |
+| PDF Processing | PDF.js |
+| PDF Export | jsPDF |
+| Word Export | docx |
+| Browser Storage | LocalStorage and IndexedDB |
 
-## Data and privacy
+## Architecture Overview
 
-Signed-in study records are stored in Supabase Postgres with RLS policies that scope rows to the account ID. Uploaded PDFs and images use a private Storage bucket with matching per-user access policies. The browser also keeps a local cache in `localStorage` and IndexedDB. When a different account signs in on the same browser, NotesNest replaces the previous account's local cache with the newly signed-in account's data.
+NotesNest uses Next.js for its application frontend and server-side API routes. The Study Assistant communicates with the Google Gemini API through a server-side endpoint.
 
-Notes and attached study materials are sent to Google only when you choose **Generate**. Free-tier prompts may be used by Google to improve its products; review Google's current terms before sending sensitive material.
+Supabase provides authentication, database storage, file storage, and synchronization between signed-in devices. Browser storage maintains a local cache of study data and uploaded file references.
+
+## Data and Privacy
+
+- Signed-in users' study records are stored in Supabase PostgreSQL.
+- Row Level Security policies restrict access to account-specific records.
+- Uploaded PDFs and images are stored in a private Supabase Storage bucket.
+- Browser storage maintains a local cache of study data.
+- Study notes and attachments are sent to Google when the user selects **Generate** in the Study Assistant.
+- Google may use prompts submitted through its free tier to improve its products. Users should avoid submitting sensitive or confidential information.
+
+---
+
+**NotesNest — Organize. Learn. Prepare.**
