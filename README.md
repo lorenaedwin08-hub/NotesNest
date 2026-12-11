@@ -106,6 +106,22 @@ Supabase provides authentication, database storage, file storage, and synchroniz
 - Study notes and attachments are sent to Google when the user selects **Generate** in the Study Assistant.
 - Google may use prompts submitted through its free tier to improve its products. Users should avoid submitting sensitive or confidential information.
 
+## macOS start script
+
+The repository includes an executable `start-macos.sh` script for starting NotesNest on macOS.
+
+From Terminal, open the NotesNest project folder and run:
+
+```bash
+./start-macos.sh
+```
+
+The script checks that Node.js 20 or newer and npm are available, installs dependencies with `npm ci` when `node_modules` is missing, and starts the development server with `npm run dev`. Keep the Terminal window open while using the app. The app is available at [http://localhost:3000](http://localhost:3000).
+
+The script displays a reminder when `.env.local` is missing. Add your own private Supabase and Gemini settings to that file when those services are needed. Never commit `.env.local` or share its secret values.
+
+[View the macOS start script](start-macos.sh).
+
 ## License
 
 NotesNest is licensed under the [MIT License](LICENSE).
