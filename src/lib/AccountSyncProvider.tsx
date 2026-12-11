@@ -23,12 +23,26 @@ const SYNC_USER_KEY = 'notesnest-cloud-user-id';
 const SYNC_KEYS = Object.values(STORAGE_KEYS);
 const FILES_KEY = STORAGE_KEYS.FILES;
 
+/**
+ * The theme provider stores "light" and "dark" as plain strings.
+ * All other NotesNest storage keys are JSON-encoded.
+ */
+function readLocalValue(key: string, raw: string): unknown {
+  if (key === STORAGE_KEYS.THEME) {
+    return raw === 'light' || raw === 'dark' ? raw : undefined;
+  }
+  return JSON.parse(raw) as unknown;
+}
+
 function parseLocalData(): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   for (const key of SYNC_KEYS) {
     try {
       const raw = localStorage.getItem(key);
-      if (raw !== null) data[key] = JSON.parse(raw) as unknown;
+      if (raw !== null) {
+        const value = readLocalValue(key, raw);
+        if (value !== undefined) data[key] = value;
+      }
     } catch {
       // Skip corrupt local values; the other keys can still be synced.
     }
@@ -56,7 +70,7 @@ function dispatchLocalChange(key: string, value: unknown) {
 
 function writeLocalValue(key: string, value: unknown) {
   if (value === undefined) localStorage.removeItem(key);
-  else localStorage.setItem(key, JSON.stringify(value));
+  else localStorage.setItem(key, key === STORAGE_KEYS.THEME ? String(value) : JSON.stringify(value));
   dispatchLocalChange(key, value);
 }
 
@@ -188,8 +202,8 @@ export function AccountSyncProvider({ children }: { children: React.ReactNode })
             const cachedValue = localStorage.getItem(remoteRow.key);
             if (cachedValue) {
               try {
-                const parsed = JSON.parse(cachedValue) as unknown;
-                if (JSON.stringify(parsed) === JSON.stringify(remoteRow.value)) return;
+                const parsed = readLocalValue(remoteRow.key, cachedValue);
+                if (parsed !== undefined && JSON.stringify(parsed) === JSON.stringify(remoteRow.value)) return;
               } catch { /* Replace invalid cached data with the cloud value. */ }
             }
             applyingRemote.current = true;
@@ -254,7 +268,8 @@ export function AccountSyncProvider({ children }: { children: React.ReactNode })
           }
           return;
         }
-        const value = JSON.parse(raw) as unknown;
+        const value = readLocalValue(key, raw);
+        if (value === undefined) return;
         const { error } = await supabase.from('user_data').upsert({ user_id: account.id, key, value, updated_at: new Date().toISOString() }, { onConflict: 'user_id,key' });
         if (error) throw error;
         if (key === FILES_KEY) {
