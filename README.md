@@ -106,6 +106,12 @@ Supabase provides authentication, database storage, file storage, and synchroniz
 - Study notes and attachments are sent to Google when the user selects **Generate** in the Study Assistant.
 - Google may use prompts submitted through its free tier to improve its products. Users should avoid submitting sensitive or confidential information.
 
+## License
+
+NotesNest is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Lorena Immaculate J.
+
 ---
 
 **NotesNest — Organize. Learn. Prepare.**
