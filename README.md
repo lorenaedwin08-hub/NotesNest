@@ -72,55 +72,6 @@ The same app sections are available from the collapsible desktop sidebar and the
 | Browser cache | `localStorage` and IndexedDB | Keeps a local cache of study data and file blobs for the current browser. |
 | Development tools | npm, ESLint, and TypeScript | Installs dependencies and runs the commands below. |
 
-## Requirements
-
-- Node.js and npm.
-- A Supabase project for accounts, database sync, and file storage. The Supabase Free plan can be used to start; its quotas and inactivity behavior are set by Supabase and can change. See [Supabase plan limits](https://supabase.com/docs/guides/platform/billing-on-supabase).
-- A Gemini API key for AI generation. NotesNest is configured to use the Gemini API free tier. Free-tier quotas and model availability are controlled by Google and can change; no paid fallback is configured.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Configure Supabase
-
-1. Create a Supabase project on the plan you choose.
-2. In its SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). This creates the account-data table, per-user RLS policies, Realtime publication, and private `study-files` bucket policies.
-3. In Supabase Authentication settings, enable email/password sign-in. Set the Site URL to `http://localhost:3000` and add these allowed redirect URLs:
-   - `http://localhost:3000/auth/callback`
-   - `http://localhost:3000/auth/reset-password`
-4. Copy `.env.example` to `.env.local`, then enter your Supabase project URL and **publishable** key in `.env.local`. Keep that local file out of Git. Do not use a Supabase service-role/secret key in the browser or in a `NEXT_PUBLIC_` variable.
-5. Add `GEMINI_API_KEY` to `.env.local` if you want to use AI generation. It remains a server-only secret. Optionally set `GEMINI_MODEL` to a model available to your Google AI Studio project. Restart the development server after changing environment settings.
-
-## Deploy to Vercel
-
-NotesNest is a Next.js app and can be deployed from the private GitHub repository with Vercel's Next.js support. See [Vercel's Next.js guide](https://vercel.com/docs/frameworks/nextjs).
-
-1. Import `lorenaedwin08-hub/NotesNest` from GitHub in the Vercel dashboard. Keep the detected Next.js framework and default build settings.
-2. Before deploying, add these environment variables to the Vercel project for **Production** (and **Preview** if you use preview deployments):
-   - `NEXT_PUBLIC_SUPABASE_URL` — the Supabase project URL.
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — the Supabase publishable key. Do not use a service-role or secret key here.
-   - `GEMINI_API_KEY` — server-only Gemini key; required for Study Assistant generation. Do not prefix it with `NEXT_PUBLIC_`.
-   - `GEMINI_MODEL` — optional model override, if configured.
-3. Deploy the project. Vercel detects Next.js and builds it from the selected Git branch.
-4. In Supabase **Authentication → URL Configuration**, set the Site URL to the Vercel production URL. Add `https://<your-vercel-domain>/auth/callback` and `https://<your-vercel-domain>/auth/reset-password` to Redirect URLs. Keep the localhost URLs for local development.
-5. Redeploy after changing Vercel environment variables so the deployment receives the new values. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
-
-Keep `.env.local` local and ignored by Git. Enter production values directly in Vercel Project Settings; never commit or share secret values.
-
-## Other commands
-
-```bash
-npm run build
-npm run start
-npm run lint
-```
-
 ## Data and privacy
 
 Signed-in study records are stored in Supabase Postgres with RLS policies that scope rows to the account ID. Uploaded PDFs and images use a private Storage bucket with matching per-user access policies. The browser also keeps a local cache in `localStorage` and IndexedDB. When a different account signs in on the same browser, NotesNest replaces the previous account's local cache with the newly signed-in account's data.
