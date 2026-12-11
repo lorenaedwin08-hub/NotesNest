@@ -92,7 +92,7 @@ export default function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={\`bottom-nav-link \${active ? 'is-active' : ''}\`}
+              className={`bottom-nav-link ${active ? 'is-active' : ''}`}
               aria-current={active ? 'page' : undefined}
             >
               <span className="flex items-center justify-center">{item.icon}</span>
