@@ -77,7 +77,7 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t shadow-[0_-6px_22px_rgba(25,35,29,0.05)]"
       style={{
         backgroundColor: 'var(--color-surface)',
         borderColor: 'var(--color-border)',
@@ -85,26 +85,18 @@ export default function BottomNav() {
       }}
       aria-label="Mobile navigation"
     >
-      <div className="flex items-center justify-around px-1 h-16">
+      <div className="flex items-center justify-around gap-1 px-2 h-[4.25rem] max-w-xl mx-auto">
         {navItems.map((item) => {
           const active = isActive(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] px-1 py-1 rounded-lg transition-colors duration-150"
-              style={{
-                color: active ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-              }}
+              className={\`bottom-nav-link \${active ? 'is-active' : ''}\`}
               aria-current={active ? 'page' : undefined}
             >
               <span className="flex items-center justify-center">{item.icon}</span>
-              <span
-                className="text-[10px] font-medium leading-tight"
-                style={{
-                  color: active ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-                }}
-              >
+              <span className="text-[10px] font-semibold leading-tight">
                 {item.label}
               </span>
             </Link>
