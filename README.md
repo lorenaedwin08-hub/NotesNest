@@ -5,52 +5,47 @@ NotesNest is a study companion for planning coursework, organizing study materia
 ## App sections
 
 ### Home (`/`)
-
 - Shows a live countdown to the next upcoming exam.
 - Provides quick links to Study Assistant, Study Timer, and Calendar.
 - Includes a light/dark theme toggle.
 
 ### Study Assistant (`/assistant`)
-
-- Paste up to 250,000 characters or add PDF, image, TXT, Markdown, or CSV materials. Visual uploads are limited to 10 files and 15 MB total.
-- Reads PDF pages and interprets diagrams, charts, flowcharts, and scanned pages from their visual content.
-- Generates revision summaries, structured flashcards, and exam answers tailored to a question and mark count.
-- Add examples and optionally request graphical diagrams or flowcharts for written answers.
-- Practice flashcards with answer reveal, previous/next navigation, and **Known** / **Need practice** progress.
-- Refine written answers to be simpler, shorter, or more detailed; save summaries and exam answers to Study History.
-- Export a response as PDF or Word. Saved results and decks appear in Files.
+- Paste study material or upload supported documents and images, including PDF, TXT, Markdown, and CSV files.
+- Generate AI-powered revision summaries, flashcards, and exam answers tailored to a topic and mark count.
+- For flashcards, choose the number of cards to generate (1–30). Gemini returns structured question-and-answer data for the interactive deck.
+- Study one flashcard at a time: reveal or hide its answer, move between cards, and mark each card **Known** or **Need practice**.
+- View progress counts for cards marked Known and Need practice.
+- Refine written responses to be simpler, shorter, or more detailed.
+- Save generated results and flashcard decks. Saved material is available from Files.
+- Export supported written responses as PDF or Word.
 
 ### Calendar (`/calendar`)
-
 - Browse by month, jump to Today, and select a date.
 - Add tasks with an optional subject and due time; mark tasks complete or delete them.
 - Add exams with title, subject, date, time, and optional location.
 - See task and exam markers on calendar days. The next exam also appears as a countdown on Home.
 
 ### Files (`/files`)
-
 - Manage saved answers, flashcard decks, notes, and uploaded study files.
-- Create folders and notes; upload PDF, TXT, Markdown, CSV, and supported image files.
+- Create folders and notes; upload supported PDFs, TXT, Markdown, CSV, and image files.
 - Browse all files, unfiled items, or a folder. Search names and content, and filter by file type.
 - Select multiple items and move them into a folder or back to Unfiled. Rename, preview, move, or delete items.
-- Preview written responses with rendered diagrams, review flashcard decks, and open uploaded PDFs and images.
+- Review saved flashcard questions, answers, and Known / Need practice status.
+- Preview written responses and open uploaded PDFs and images.
 - Deleting a folder keeps its contents and moves them to Unfiled.
 
 ### Study Timer (`/timer`)
-
 - Track a stopwatch session labelled with subject and topic.
 - Start, pause, resume, reset, and save a session. Unsaved time requires confirmation before reset.
 - Use **Space** to start or pause/resume and **Esc** to reset while paused.
 - Review session duration, subject, topic, and date; see total study time and delete sessions.
 
 ### Settings (`/settings`)
-
 - View the signed-in account and sync status, or sign out.
 - Save a display name and switch between light and dark themes.
 - View app information.
 
 ### Sign-in and cloud sync (`/login`)
-
 - On a new browser, the sign-in screen appears first. Create an account or sign in with email and password; email confirmation may be required by the Supabase project settings. Choose **Continue without an account** to use browser-only storage until Supabase is configured. You can sign in later from Settings.
 - Request a password reset by email.
 - On first sign-in, NotesNest imports and merges the study data already in that browser into the account. Study records then sync between devices when signed into the same account.
@@ -70,7 +65,7 @@ The same app sections are available from the collapsible desktop sidebar and the
 | Authentication | Supabase Auth and `@supabase/ssr` | Email/password accounts, password reset, and cookie-based Next.js sessions. |
 | Cloud database | Supabase Postgres, RLS, and Realtime | Stores each user's study data and sends account-specific changes to signed-in devices. |
 | Cloud files | Private Supabase Storage bucket with RLS | Syncs uploaded PDFs and images into a per-user storage path. |
-| AI | Google Gemini Developer API, free tier | Generates summaries, flashcards, and exam answers. Default model: `gemini-3.1-flash-lite`; no paid Gemini fallback is configured. |
+| AI | Google Gemini Developer API, free tier | Generates revision summaries, structured flashcards, and exam answers through a server-side API route. No paid Gemini fallback is configured. |
 | Diagram rendering | Mermaid 12 | Renders generated diagrams and flowcharts as SVG. |
 | PDF input | PDF.js (`pdfjs-dist`) | Extracts searchable text from uploaded PDF pages. |
 | PDF/Word output | jsPDF and `docx` | Creates downloadable study responses. |
@@ -81,7 +76,7 @@ The same app sections are available from the collapsible desktop sidebar and the
 
 - Node.js and npm.
 - A Supabase project for accounts, database sync, and file storage. The Supabase Free plan can be used to start; its quotas and inactivity behavior are set by Supabase and can change. See [Supabase plan limits](https://supabase.com/docs/guides/platform/billing-on-supabase).
-- A Gemini API key for AI generation. NotesNest uses Gemini's free tier; manage its quota in Google AI Studio.
+- A Gemini API key for AI generation. NotesNest is configured to use the Gemini API free tier. Free-tier quotas and model availability are controlled by Google and can change; no paid fallback is configured.
 
 ## Run locally
 
@@ -100,7 +95,7 @@ Open [http://localhost:3000](http://localhost:3000).
    - `http://localhost:3000/auth/callback`
    - `http://localhost:3000/auth/reset-password`
 4. Copy `.env.example` to `.env.local`, then enter your Supabase project URL and **publishable** key in `.env.local`. Keep that local file out of Git. Do not use a Supabase service-role/secret key in the browser or in a `NEXT_PUBLIC_` variable.
-5. Add `GEMINI_API_KEY` to `.env.local` if you want to use AI generation. It remains a server-only secret. Restart the development server after changing environment settings.
+5. Add `GEMINI_API_KEY` to `.env.local` if you want to use AI generation. It remains a server-only secret. Optionally set `GEMINI_MODEL` to a model available to your Google AI Studio project. Restart the development server after changing environment settings.
 
 ## Deploy to Vercel
 
@@ -111,6 +106,7 @@ NotesNest is a Next.js app and can be deployed from the private GitHub repositor
    - `NEXT_PUBLIC_SUPABASE_URL` — the Supabase project URL.
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — the Supabase publishable key. Do not use a service-role or secret key here.
    - `GEMINI_API_KEY` — server-only Gemini key; required for Study Assistant generation. Do not prefix it with `NEXT_PUBLIC_`.
+   - `GEMINI_MODEL` — optional model override, if configured.
 3. Deploy the project. Vercel detects Next.js and builds it from the selected Git branch.
 4. In Supabase **Authentication → URL Configuration**, set the Site URL to the Vercel production URL. Add `https://<your-vercel-domain>/auth/callback` and `https://<your-vercel-domain>/auth/reset-password` to Redirect URLs. Keep the localhost URLs for local development.
 5. Redeploy after changing Vercel environment variables so the deployment receives the new values. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
