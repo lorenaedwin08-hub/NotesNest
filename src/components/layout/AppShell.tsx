@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Sidebar from './Sidebar';
 import BottomNav from './BottomNav';
+import PersonalGreeting from './PersonalGreeting';
 import { useAccountSync } from '@/lib/AccountSyncProvider';
 
 interface AppShellProps { children: React.ReactNode }
@@ -45,7 +46,7 @@ export default function AppShell({ children }: AppShellProps) {
     <div className="flex min-h-screen" style={{ backgroundColor: 'var(--color-background)' }}>
       <Sidebar />
       <main className="min-w-0 flex-1 pb-20 md:pb-0" style={{ backgroundColor: 'var(--color-background)' }}>
-        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-10">{children}</div>
+        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-10"><PersonalGreeting />{children}</div>
       </main>
       <BottomNav />
     </div>
